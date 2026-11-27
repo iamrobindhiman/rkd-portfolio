@@ -13,6 +13,37 @@ export type WorkItem = {
 
 export const work: WorkItem[] = [
   {
+    id: "W-010",
+    title: "The Mad Shop",
+    year: "2026",
+    category: "pop-culture retail",
+    blurb:
+      "Replatformed a 20-year Australian pop-culture retailer from its POS vendor's locked web platform to Shopify. Custom theme, ~30,000 customers migrated, 12,568 tested 301 redirects, and a Tower Systems POS bridge that keeps in-store and online stock in sync with click-and-collect.",
+    tags: ["Shopify", "Liquid", "POS integration", "Data migration"],
+    href: "https://www.themadshop.com.au/",
+    external: true,
+    featured: true,
+  },
+  {
+    id: "W-002",
+    title: "Ballzy",
+    year: "2020–2024",
+    category: "European footwear retail",
+    blurb:
+      "Multi-country Magento 2 build connected to a Next.js headless storefront through GraphQL and real-time revalidation. Six languages, five country stores, one codebase.",
+    tags: ["Magento 2", "Next.js", "GraphQL", "PHP 8"],
+    featured: true,
+  },
+  {
+    id: "W-004",
+    title: "Skechers",
+    year: "2023",
+    blurb:
+      "EU Magento 2 multi-store across four markets (ET · EN · LV · LT). Omnibus-directive price compliance, Fastly-backed caching.",
+    tags: ["Magento 2", "Fastly"],
+    featured: true,
+  },
+  {
     id: "W-001",
     title: "magento2-module-llms-txt",
     year: "2026",
@@ -26,16 +57,6 @@ export const work: WorkItem[] = [
     badge: "Featured",
   },
   {
-    id: "W-002",
-    title: "Ballzy",
-    year: "2020–2024",
-    category: "European footwear retail",
-    blurb:
-      "Multi-country Magento 2 build connected to a Next.js headless storefront through GraphQL and real-time revalidation. Six languages, five country stores, one codebase.",
-    tags: ["Magento 2", "Next.js", "GraphQL", "PHP 8"],
-    featured: true,
-  },
-  {
     id: "W-003",
     title: "Miterassa",
     year: "2022–2024",
@@ -46,12 +67,37 @@ export const work: WorkItem[] = [
     featured: true,
   },
   {
-    id: "W-004",
-    title: "Skechers",
-    year: "2023",
+    id: "W-011",
+    title: "Brainiate",
+    year: "2026",
+    category: "Salesforce consulting",
     blurb:
-      "EU Magento 2 multi-store across four markets (ET · EN · LV · LT). Omnibus-directive price compliance, Fastly-backed caching.",
-    tags: ["Magento 2", "Fastly"],
+      "Consolidated a consultancy's Weebly site and satellite sites into one WordPress build. Kadence child theme, ACF-driven content, Deployer releases to Flywheel, handed over with a client design-settings guide.",
+    tags: ["WordPress", "ACF", "Deployer"],
+    href: "https://brainiate.com/",
+    external: true,
+    featured: false,
+  },
+  {
+    id: "W-012",
+    title: "Family Stories by KAD",
+    year: "2026",
+    category: "family history",
+    blurb:
+      "Custom WordPress block theme and companion plugin for a family-history archive: stories grouped by family line and series, photo zoom, and an in-plugin editing guide. Playwright + axe tests in CI.",
+    tags: ["WordPress", "Block theme", "Playwright"],
+    href: "https://familystoriesbykad.com/",
+    external: true,
+    featured: false,
+  },
+  {
+    id: "W-008",
+    title: "Breakup-Artist",
+    year: "2025",
+    blurb: "Five-page Webflow build from design handoff, no custom code.",
+    tags: ["Webflow"],
+    href: "https://www.breakupartist.coach/",
+    external: true,
     featured: false,
   },
   {
@@ -84,16 +130,6 @@ export const work: WorkItem[] = [
       "Shopify storefront for a baby-essentials brand. Custom theme, category structure, checkout.",
     tags: ["Shopify", "Liquid"],
     href: "https://mini-wander.com/",
-    external: true,
-    featured: false,
-  },
-  {
-    id: "W-008",
-    title: "Breakup-Artist",
-    year: "2025",
-    blurb: "Five-page Webflow build from design handoff, no custom code.",
-    tags: ["Webflow"],
-    href: "https://breakup-artist.webflow.io/",
     external: true,
     featured: false,
   },
