@@ -57,6 +57,18 @@ export const work: WorkItem[] = [
     badge: "Featured",
   },
   {
+    id: "W-013",
+    title: "magento2-payu-split-settlement",
+    year: "2026",
+    category: "open source",
+    blurb:
+      "Per-vendor split settlement on PayU India for Webkul multi-vendor marketplaces. Splits each payment between vendors and commission, routes refunds to the right vendor, and releases money only after delivery and the return window. Integer-paise ledger, idempotent retries, and an engineering journal of the PayU quirks found by experiment.",
+    tags: ["Magento 2", "PayU", "Payments", "PHP 8"],
+    href: "https://github.com/iamrobindhiman/magento2-payu-split-settlement",
+    external: true,
+    featured: false,
+  },
+  {
     id: "W-003",
     title: "Miterassa",
     year: "2022–2024",

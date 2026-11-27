@@ -32,6 +32,7 @@ _Last updated: ${lastUpdated}_
 
 - [magento2-module-llms-txt on GitHub](https://github.com/iamrobindhiman/magento2-module-llms-txt): solves the fact that most Magento stores are invisible to AI search — crawlers rate-limit long before reaching deep product pages. The module emits a spec-compliant llms.txt index and an llms-full.txt content dump so agents ingest the catalog in one request. Multi-store, multi-language, inventory-aware (out-of-stock filtered at SQL level), and niche-adaptive (admin picks which product attributes to expose for apparel vs. electronics vs. food).
 - [rkd/module-llms-txt on Packagist](https://packagist.org/packages/rkd/module-llms-txt): composer package for the module.
+- [magento2-payu-split-settlement on GitHub](https://github.com/iamrobindhiman/magento2-payu-split-settlement): Magento 2 module for PayU India split payments on Webkul multi-vendor marketplaces. Splits each customer payment into per-vendor and commission segments, routes refunds to the right vendor segment, and releases each vendor's money only after delivery and the return window close. Integer-paise ledger, idempotent retries, and a build journal of PayU API behaviour found by experiment. MIT, archived reference implementation.
 
 ## Writing
 
