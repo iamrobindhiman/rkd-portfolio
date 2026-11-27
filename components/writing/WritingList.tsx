@@ -3,31 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { PostMeta } from "@/lib/posts";
-
-const CHIPS = ["All", "Magento", "Performance", "Security", "AI"];
+import FilterChips from "@/components/FilterChips";
+import { writingChips, chipsFor, applyChip } from "@/lib/filters";
 
 export default function WritingList({ posts }: { posts: PostMeta[] }) {
   const [chip, setChip] = useState("All");
-  const filtered =
-    chip === "All"
-      ? posts
-      : posts.filter((p) => p.tags.some((t) => t.toLowerCase().includes(chip.toLowerCase())));
+  const chips = chipsFor(writingChips, posts);
+  const filtered = applyChip(writingChips, posts, chip);
 
   return (
     <>
-      <div className="rd-chips">
-        {CHIPS.map((c) => (
-          <button
-            key={c}
-            type="button"
-            className={"rd-chip" + (c === chip ? " is-on" : "")}
-            aria-pressed={c === chip}
-            onClick={() => setChip(c)}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
+      <FilterChips chips={chips} active={chip} onChange={setChip} ariaLabel="Filter posts by topic" />
 
       <div className="rd-index">
         {filtered.length === 0 ? (

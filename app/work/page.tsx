@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { work } from "@/lib/work";
+import WorkGrid from "@/components/work/WorkGrid";
 
 export const metadata: Metadata = {
   title: "Work — Robin Dhiman",
@@ -20,34 +21,7 @@ export default function Work() {
           <span style={{ color: "var(--accent)" }}>→ </span>production storefronts at scale — Magento 2, Shopify &amp; open source
         </p>
 
-        <div className="rd-work-grid">
-          {items.map((w) => {
-            const inner = (
-              <>
-                {w.href && <span className="rd-arr" aria-hidden>↗</span>}
-                <div>
-                  <p className="rd-meta">{[w.category, w.year].filter(Boolean).join(" · ")}</p>
-                  <h2 className="rd-h3">{w.title}</h2>
-                  <p className="rd-sub">{w.blurb}</p>
-                </div>
-                <div className="rd-row-tags" style={{ marginTop: 16 }}>{w.tags.join(" · ")}</div>
-              </>
-            );
-            return w.href ? (
-              <a
-                key={w.id}
-                href={w.href}
-                target={w.external ? "_blank" : undefined}
-                rel={w.external ? "noopener" : undefined}
-                className="rd-tile rd-card"
-              >
-                {inner}
-              </a>
-            ) : (
-              <div key={w.id} className="rd-tile rd-card">{inner}</div>
-            );
-          })}
-        </div>
+        <WorkGrid items={items} />
       </div>
     </div>
   );

@@ -597,6 +597,8 @@ section.sec { padding: clamp(5rem, 11vw, 10rem) 0; border-top: 1px solid var(--r
 .rd-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 32px 0 8px; }
 .rd-chip { font-family: var(--fm); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); background: none; border: 1px solid var(--rd-glass-bd); padding: 9px 14px; border-radius: 100px; cursor: pointer; transition: border-color .2s, color .2s; }
 .rd-chip:hover, .rd-chip.is-on { border-color: var(--accent); color: var(--accent); }
+.rd-chip-count { opacity: .6; margin-left: 2px; }
+.rd-chips + .rd-work-grid { margin-top: 24px; }
 .rd-index { margin-top: 14px; }
 .rd-row { display: grid; grid-template-columns: 130px 1fr 28px; gap: 24px; align-items: start; text-decoration: none; color: var(--body); padding: 24px 16px; border-top: 1px solid var(--rule); border-radius: var(--rd-rad); transition: background .2s var(--ease); }
 .rd-row:last-child { border-bottom: 1px solid var(--rule); }
