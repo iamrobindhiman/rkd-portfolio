@@ -577,13 +577,25 @@ section.sec { padding: clamp(5rem, 11vw, 10rem) 0; border-top: 1px solid var(--r
 /* nav */
 .rd-nav { position: sticky; top: 0; z-index: 50; background: color-mix(in oklch, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rd-glass-bd); }
 .rd-nav-inner { max-width: var(--page-max); margin: 0 auto; padding: 14px var(--pad-x); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.rd-brand { font-family: var(--fm); font-size: 13px; font-weight: 500; color: var(--head); text-decoration: none; line-height: 1.2; }
-.rd-brand span { display: block; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin-top: 4px; }
+.rd-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--fm); font-size: 13px; font-weight: 500; color: var(--head); text-decoration: none; line-height: 1.2; }
+.rd-brand > svg { flex: none; width: 39px; height: auto; }
+.rd-robin-wing { transform-box: view-box; transform-origin: 31px 29px; }
+.rd-brand small { display: block; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin-top: 4px; }
+@keyframes rd-wing-flutter {
+  42% { transform: rotate(-15deg) scaleY(.24); }
+  72% { transform: rotate(10deg) scaleY(1.11); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rd-brand:focus-visible .rd-robin-wing { animation: rd-wing-flutter 215ms ease-in-out 2; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rd-brand:hover .rd-robin-wing { animation: rd-wing-flutter 215ms ease-in-out 2; }
+}
 .rd-nav-right { display: flex; align-items: center; gap: 8px; }
 .rd-navlink { font-family: var(--fm); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--body); text-decoration: none; border: 1px solid var(--rd-glass-bd); padding: 10px 15px; border-radius: 100px; transition: border-color .2s, color .2s; }
 .rd-navlink:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 560px){
-  .rd-brand span { display: none; }
+  .rd-brand small { display: none; }
   .rd-navlink { padding: 9px 12px; }
   /* brand on row 1, controls wrap below — no horizontal overflow on phones */
   .rd-nav-inner { flex-wrap: wrap; row-gap: 10px; }
