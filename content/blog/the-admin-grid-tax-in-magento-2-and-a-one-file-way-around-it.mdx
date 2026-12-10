@@ -1,0 +1,114 @@
+---
+title: 'The admin grid tax in Magento 2, and a one-file way around it'
+description: >-
+  A custom Magento 2 admin grid needs a UI-component listing, data provider and
+  di.xml wiring. What Hyvä Admin's one-file grid saves, and what it gives up.
+date: '2026-12-10'
+readTime: 6 min
+tags:
+  - Magento 2
+  - Hyvä
+  - PHP
+  - Admin
+coverImage: >-
+  /blog-images/the-admin-grid-tax-in-magento-2-and-a-one-file-way-around-it-hero.jpg
+---
+Every custom admin grid I build in Magento 2 starts the same way. I copy a listing XML from a module that already has one, rename a dozen things, wire up a data provider and register a collection in `di.xml`. Then I spend half an hour finding out why the grid comes up empty.
+
+Hyvä has a free, open-source module called Hyvä Admin that does this differently. You declare the grid in one XML file and point it at a data source. It came up in the Hyvä Slack, and I haven't shipped it on a project yet. This is the comparison I want to do before I use it. It covers where the cost of a UI-component grid comes from, what one file replaces and what it doesn't.
+
+## Where the files come from
+
+A standard UI-component listing for a custom entity usually needs something like this:
+
+```text
+etc/adminhtml/routes.xml
+etc/adminhtml/menu.xml
+etc/acl.xml
+Controller/Adminhtml/Item/Index.php
+view/adminhtml/layout/vendor_item_index.xml
+view/adminhtml/ui_component/vendor_item_listing.xml
+etc/di.xml                                      (collection registration)
+Model/ResourceModel/Item/Grid/Collection.php    (or a virtualType)
+```
+
+The first four only get a page into the admin: a route, a menu entry, an ACL resource and a controller. Every admin page needs those, grid or not. Keep that in mind. No grid library removes them.
+
+The last four are the grid itself, and the listing XML is the biggest. It declares the data source, the data provider class, the primary field, the request field name, the toolbar (bookmarks, column controls, filters, paging) and every column with its component and config.
+
+The data provider then needs a collection. With the default UI-component data provider, Magento finds that collection by name through the `collections` argument of `CollectionFactory` in `di.xml`:
+
+```xml
+<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+    <arguments>
+        <argument name="collections" xsi:type="array">
+            <item name="vendor_item_listing_data_source" xsi:type="string">Vendor\Module\Model\ResourceModel\Item\Grid\Collection</item>
+        </argument>
+    </arguments>
+</type>
+```
+
+That item name has to match the `dataSource` name in the listing XML. Nothing checks this when you build. If they don't match, the grid fails when the page loads.
+
+The same thing happens across the whole stack: names have to match between files, and Magento only resolves them while the page runs. The listing name in the layout handle has to match the file name. The data source has to match the `di.xml` key. The provider's `primaryFieldName` has to be a column the collection really returns.
+
+This isn't bad engineering. UI components are generic on purpose. The same listing system runs the product, order and customer grids. It also lets another module add columns to a grid by shipping its own listing XML under the same name. Every small grid that doesn't need that flexibility still pays for it.
+
+## What the one-file version looks like
+
+In Hyvä Admin, you put a grid definition file under `view/adminhtml/hyva-grid/` and add a block to your page layout that names it. Here is a grid backed by a repository, roughly as I understand the format. Check the module README for the exact schema before you copy it:
+
+```xml
+<grid xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Hyva_Admin:etc/hyva-grid.xsd">
+    <source>
+        <repositoryListMethod>\Magento\Catalog\Api\ProductRepositoryInterface::getList</repositoryListMethod>
+    </source>
+    <columns>
+        <include>
+            <column name="sku"/>
+            <column name="name"/>
+        </include>
+    </columns>
+</grid>
+```
+
+The layout block names the grid:
+
+```xml
+<block class="Hyva\Admin\Block\Adminhtml\HyvaGrid" name="item-grid">
+    <arguments>
+        <argument name="grid_name" xsi:type="string">vendor-item-grid</argument>
+    </arguments>
+</block>
+```
+
+There's no data provider class and no `di.xml` registration. You don't keep a data source name in sync across three files.
+
+The source options interest me more than the shorter XML. The grid can read from a collection, a repository's `getList`, or an array. The array source is the strong case. Sooner or later every project needs an admin grid for data that doesn't live in a table: an API response, a sync log someone wants to browse, a config audit. With UI components, that means writing a custom data provider. If the grid can take an array, that work goes away.
+
+## What it gives up
+
+**Extensibility by merge.** Third-party modules add columns to core grids by shipping a listing XML with the same name. A Hyvä Admin grid runs on a different system, so nothing written for UI-component listings applies to it. For an internal grid that no other module will touch, this doesn't matter. For a grid that other vendors expect to extend, it decides the question.
+
+**Familiarity.** Every Magento backend developer has fought with a listing XML. Far fewer have used Hyvä Admin. A new developer on the project now meets two grid systems in the same admin.
+
+**Feature parity.** UI listings come with saved views (bookmarks), column visibility, inline editing and the export button, and admin users notice when those go missing. Before switching, check which of them your users actually use and what Hyvä Admin offers today. I won't list its features from memory. The README is the source.
+
+**Another dependency.** The link reached me in a security update notice in the Hyvä Slack. That's a fair reminder: this is a module you patch and keep compatible across Magento upgrades, like any other.
+
+Hyvä Admin isn't the only attempt at this. Loki AdminComponents goes after the same problem. Both are betting that most custom admin grids are simple and shouldn't cost as much as the core order grid.
+
+## The part that changed for me
+
+These days, a coding agent writes most of my new boilerplate. An agent will produce a complete UI-component listing in a minute, and it usually looks right. The work has moved to review. Mismatched names between the data source, `di.xml` and the layout handle look fine in a diff and only fail when the page runs. The more files a feature spreads across, the more of those links I have to check by hand.
+
+So saved typing is no longer my main reason to want a one-file grid. A single grid definition is something I can read in one pass and approve. A listing XML plus its wiring is something I have to load in a browser before I trust it.
+
+## How I'd decide
+
+- Internal grid over your own table that no other module extends: try the one-file grid.
+- Data that isn't in a table: this is where the array source helps most.
+- A grid that other modules are expected to add columns to, or one whose users rely on saved views and inline editing: stay with UI components.
+
+I'll try it on the next internal grid that fits the first two cases and write up what held and what didn't.
