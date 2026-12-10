@@ -1,0 +1,96 @@
+---
+title: The area di.xml that switched off Magento's checkout checks
+description: >-
+  Adding a validation rule to Magento's QuoteValidationComposite in an area
+  di.xml can silently drop the core rules. Here is why, and the safe pattern.
+date: '2026-12-08'
+readTime: 5 min
+tags:
+  - Magento 2
+  - PHP
+  - Dependency Injection
+coverImage: >-
+  /blog-images/the-area-dixml-that-switched-off-magentos-checkout-checks-hero.jpg
+---
+I needed a custom place-order rule on a Magento 2 store. It was a quantity check that had to run on the storefront, GraphQL and the REST and SOAP APIs, but not in the admin. Admin users needed to be able to place orders that broke the rule.
+
+The obvious move was to register the rule only in the areas where it should run. So it went into `QuoteValidationComposite`'s `validationRules` array in four area files:
+
+- `etc/frontend/di.xml`
+- `etc/graphql/di.xml`
+- `etc/webapi_rest/di.xml`
+- `etc/webapi_soap/di.xml`
+
+The new rule worked. But in every one of those areas, Magento's own six rules stopped running.
+
+## What Magento normally checks before placing an order
+
+`Magento\Quote\Model\ValidationRules\QuoteValidationComposite` is the list of checks a quote must pass before it can become an order. Core registers six rules in the global `etc/di.xml` of `Magento_Quote`:
+
+- allowed country
+- shipping address
+- shipping method
+- billing address
+- payment method
+- minimum order amount
+
+These checks stop a storefront or API client from placing an order without a shipping method, without a payment method, or below the minimum amount. If they don't run, nothing else on the server side checks those things for you.
+
+## Why the core rules disappeared
+
+Inside one scope, Magento merges `xsi:type="array"` arguments item by item. Ten modules can each add an `<item>` to the same array in their global `etc/di.xml`, and you end up with all of them. That is the behaviour most of us have in mind when we add to an array.
+
+Merging across scopes works differently. The area config (`frontend`, `graphql`, `webapi_rest`, ...) is applied on top of the global config one argument at a time, not one array item at a time. When an area file declares `validationRules`, that whole argument replaces the global one for that area. Nothing is appended.
+
+So in each of those four areas, the composite held exactly one rule: mine. The global list with the six core rules still existed. Those areas just never read it.
+
+Nothing failed loudly. There was no exception and no log entry. The checks simply never ran.
+
+## The safe pattern: register globally, scope at runtime
+
+Put the item in the global `etc/di.xml`, where it merges with the core items:
+
+```xml
+<!-- etc/di.xml (global), not etc/frontend/di.xml -->
+<type name="Magento\Quote\Model\ValidationRules\QuoteValidationComposite">
+    <arguments>
+        <argument name="validationRules" xsi:type="array">
+            <item name="vendor_quantity_rule" xsi:type="object">Vendor\Module\Model\ValidationRules\QuantityRule</item>
+        </argument>
+    </arguments>
+</type>
+```
+
+Then the rule decides for itself whether it applies, based on the current area:
+
+```php
+public function validate(Quote $quote): array
+{
+    try {
+        if ($this->appState->getAreaCode() === Area::AREA_ADMINHTML) {
+            return [$this->validationResultFactory->create(['errors' => []])];
+        }
+    } catch (LocalizedException $e) {
+        // Area not set (CLI, cron): fall through and validate.
+    }
+
+    $errors = $this->collectErrors($quote);
+
+    return [$this->validationResultFactory->create(['errors' => $errors])];
+}
+```
+
+The admin exemption now sits next to the rule, where the next developer will look for it. The DI list stays additive in every area.
+
+There is another option: keep the area files and list all six core rules again in each one. I would avoid it. You end up with four copies of core config to keep in sync with every upgrade, and if one copy falls behind, you are back to checks silently going missing.
+
+## Catching this before it ships
+
+The new rule had passing tests. They proved the rule did its job. Nobody tested that the rules around it were still there.
+
+Two checks would have caught it:
+
+1. **An integration test per area** that loads the composite in `frontend` and `graphql` and asserts that the core rule names are still in the list next to yours.
+2. **A negative checkout test**: try to place a storefront order with no shipping method. It must fail. If it suddenly succeeds, something has turned off validation.
+
+The general lesson applies beyond this class. Before you declare an array argument in an area `di.xml`, check whether global already fills that same argument. If it does, you are not adding to the list. You are replacing it.
