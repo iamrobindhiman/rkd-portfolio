@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { getAllPostSlugs, getPostMeta, getAllPosts } from "@/lib/posts";
 import { JsonLd } from "@/components/seo/JsonLd";
 import ArticleToc from "@/components/blog/ArticleToc";
+import { Edge, Waterline } from "@/components/sea/paper";
+import { longDate } from "@/lib/date";
 
 type Params = Promise<{ slug: string }>;
 
@@ -71,7 +73,7 @@ export default async function PostPage({ params }: { params: Params }) {
   const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
 
   return (
-    <article className="rd-page">
+    <article className="article">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -96,38 +98,40 @@ export default async function PostPage({ params }: { params: Params }) {
           },
         }}
       />
-      <div className="rd-article">
-        <div className="rd-article-main">
-          <Link href="/blog" className="rd-article-back">← writing</Link>
+      <header className="sea sea--article">
+        <Waterline />
+        <div className="wrap article-head">
+          <Link href="/blog" className="back">All writing</Link>
+          <h1>{meta.title}</h1>
+          <p>{longDate(meta.date)}, {meta.readTime} read</p>
+        </div>
+        <Edge from="sea1" lip="sand2" to="paper" />
+      </header>
+      <div className="wrap article-in">
+        <div className="article-main">
           {meta.coverImage && (
-            <div className="rd-article-hero">
-              <Image
-                src={meta.coverImage}
-                alt={meta.title}
-                width={1600}
-                height={900}
-                priority
-                sizes="(max-width: 900px) 100vw, 744px"
-              />
-            </div>
+            <Image className="cover" src={meta.coverImage} alt="" width={1600} height={900} priority sizes="(max-width: 760px) 100vw, 700px" />
           )}
-          <p className="rd-meta rd-meta--accent" style={{ marginTop: 22 }}>{`// ${meta.tags[0] ?? "Writing"}`}</p>
-          <h1 className="rd-article-title">{meta.title}</h1>
-          <div className="rd-article-byline">{meta.date} · {meta.readTime} · Robin Dhiman</div>
-
           <div className="prose" id="article-body">
             <Post />
           </div>
-
-          <nav className="rd-article-nav" aria-label="More posts">
-            {newer ? <Link href={`/blog/${newer.slug}`}>← {newer.title}</Link> : <span />}
-            {older ? <Link href={`/blog/${older.slug}`}>{older.title} →</Link> : <span />}
+          <nav className="next" aria-label="More articles">
+            <h2>Read next</h2>
+            <ul className="posts">
+              {[newer, older].map((p) => p && (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`}>
+                    <span className="t">{p.title}</span>
+                    <span className="when">{p.readTime}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
-        <aside className="rd-article-toc">
-          <ArticleToc />
-        </aside>
+        <aside className="article-side"><ArticleToc /></aside>
       </div>
+      <Edge from="paper" lip="sand2" to="abyss" />
     </article>
   );
 }

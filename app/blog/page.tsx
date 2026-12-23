@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
+import { Edge } from "@/components/sea/paper";
 import WritingList from "@/components/writing/WritingList";
 
 export const metadata: Metadata = {
@@ -27,15 +28,9 @@ export default function BlogIndex() {
   const posts = getAllPosts();
 
   return (
-    <div className="rd-page">
-      <div className="rd-wrap">
-        <h1 className="rd-h1" style={{ fontSize: "clamp(40px, 6vw, 64px)" }}>Writing.</h1>
-        <p className="rd-row-tags" style={{ marginTop: 14 }}>
-          <span style={{ color: "var(--accent)" }}>→ </span>
-          {`ls -t ~/writing  ·  ${posts.length} notes on Magento, performance, security & AI`}
-        </p>
-        <WritingList posts={posts} />
-      </div>
-    </div>
+    <>
+      <WritingList posts={posts} />
+      <Edge from="sand" lip="sand2" to="abyss" />
+    </>
   );
 }

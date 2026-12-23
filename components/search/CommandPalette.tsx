@@ -90,7 +90,7 @@ export default function CommandPalette({ items }: { items: SearchItem[] }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="rd-cmd-input">
-          <span className="rd-cmd-prompt" aria-hidden>→ /search:</span>
+          
           <input
             ref={inputRef}
             value={q}
@@ -123,7 +123,7 @@ export default function CommandPalette({ items }: { items: SearchItem[] }) {
           ))}
         </ul>
         <div className="rd-cmd-foot">
-          <span>↑↓ navigate</span><span>↵ open</span><span>esc close</span>
+          <span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span>
         </div>
       </div>
     </div>

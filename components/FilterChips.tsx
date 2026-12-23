@@ -5,21 +5,16 @@ type Props = {
   active: string;
   onChange: (label: string) => void;
   ariaLabel: string;
+  showCount?: boolean;
 };
 
-export default function FilterChips({ chips, active, onChange, ariaLabel }: Props) {
+export default function FilterChips({ chips, active, onChange, ariaLabel, showCount = false }: Props) {
   return (
-    <div className="rd-chips" role="group" aria-label={ariaLabel}>
+    <div className="chips" role="group" aria-label={ariaLabel}>
       {chips.map((c) => (
-        <button
-          key={c.label}
-          type="button"
-          className={"rd-chip" + (c.label === active ? " is-on" : "")}
-          aria-pressed={c.label === active}
-          onClick={() => onChange(c.label)}
-        >
+        <button key={c.label} type="button" aria-pressed={c.label === active} onClick={() => onChange(c.label)}>
           {c.label}
-          <span className="rd-chip-count"> {c.count}</span>
+          {showCount && <span className="n">{c.count}</span>}
         </button>
       ))}
     </div>

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
+import PageSea from "@/components/sea/PageSea";
+import PaperObject from "@/components/sea/PaperObject";
+import { Robin } from "@/components/sea/Robin";
+import { Edge } from "@/components/sea/paper";
 import {
   services,
   SERVICES_TAGLINE,
@@ -25,52 +29,43 @@ export const metadata: Metadata = {
 
 export default function Services() {
   return (
-    <div className="rd-page">
-      <div className="rd-wrap">
-        <p className="rd-meta rd-meta--accent">{"// Services"}</p>
-        <h1 className="rd-h1" style={{ fontSize: "clamp(40px, 6vw, 64px)" }}>
-          {SERVICES_TAGLINE}
-        </h1>
-        <p className="rd-sub" style={{ marginTop: 14, maxWidth: "60ch" }}>
-          {SERVICES_INTRO}
-        </p>
+    <>
+      <PageSea className="sea--services" art={<Descent />}>
+        <h1>{SERVICES_TAGLINE}</h1>
+        <p>{SERVICES_INTRO}</p>
+      </PageSea>
 
-        <div className="rd-work-grid" style={{ marginTop: 40 }}>
-          {services.map((s) => (
-            <div key={s.id} className="rd-tile rd-card">
-              <div>
-                <h2 className="rd-h3">{s.name}</h2>
-                <p className="rd-sub">{s.blurb}</p>
-              </div>
-            </div>
-          ))}
+      <section className="sand">
+        <div className="wrap narrow">
+          <h2>What I can help with</h2>
+          <ul className="gearlist">
+            {services.map((s) => (
+              <li key={s.id}>
+                <PaperObject id={s.id} />
+                <div>
+                  <h3>{s.name}</h3>
+                  <p>{s.blurb}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
 
-        <section style={{ marginTop: 48 }}>
-          <p className="rd-meta rd-meta--accent">{"// How I work"}</p>
-          <p className="rd-sub" style={{ marginTop: 12, maxWidth: "60ch" }}>
-            {SERVICES_HOW}
+      <Edge from="sand" lip="sand2" to="deep" />
+      <section className="deep">
+        <div className="wrap narrow how">
+          <h2>How I work</h2>
+          <p>{SERVICES_HOW}</p>
+          <p>
+            <a className="mail" href={SERVICES_EMAIL_HREF}>Email me about your store</a>
           </p>
-          <div
-            style={{
-              marginTop: 28,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 20,
-            }}
-          >
-            <a className="rd-navlink" href={SERVICES_EMAIL_HREF}>
-              Tell me what you&rsquo;re dealing with <span aria-hidden="true">→</span> hello@devrob.in
-            </a>
-            <p className="rd-sub" style={{ margin: 0 }}>
-              More context:{" "}
-              <Link className="rd-navlink" href="/work">selected work</Link> ·{" "}
-              <Link className="rd-navlink" href="/blog">writing</Link>
-            </p>
-          </div>
-        </section>
-      </div>
+          <p>
+            Want more context first? Look through my <Link href="/work">work</Link> or my <Link href="/blog">writing</Link>.
+          </p>
+        </div>
+      </section>
+      <Edge from="deep" lip="deep2" to="abyss" />
 
       <JsonLd
         data={{
@@ -112,6 +107,17 @@ export default function Services() {
           ],
         }}
       />
+    </>
+  );
+}
+
+/** The robin heading down the marker line. */
+function Descent() {
+  return (
+    <div className="descent" aria-hidden="true">
+      <span className="line" />
+      {["Shopify", "WooCommerce", "Laravel", "Magento 2"].map((n) => <span key={n} className="mark">{n}</span>)}
+      <Robin gear />
     </div>
   );
 }

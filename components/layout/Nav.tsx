@@ -1,26 +1,31 @@
+"use client";
+
 import Link from "next/link";
-import { RobinMark } from "./RobinMark";
+import { usePathname } from "next/navigation";
+import { Robin } from "@/components/sea/Robin";
 import ThemeToggle from "@/components/ThemeToggle";
 import SearchTrigger from "@/components/search/SearchTrigger";
 
+const links = [["/blog", "Writing"], ["/work", "Work"], ["/services", "Services"], ["/about", "About"]];
+
 export default function Nav() {
+  const path = usePathname();
   return (
-    <header className="rd-nav">
-      <div className="rd-nav-inner">
-        <Link href="/" className="rd-brand" aria-label="devrob.in — Robin Dhiman">
-          <RobinMark />
-          <span className="rd-brand-wordmark">
-            devrob.in<small>Magento · e-commerce · AI</small>
-          </span>
+    <header className="top">
+      <div className="wrap bar">
+        <Link href="/" className="brand" aria-label="Robin Dhiman, home">
+          <Robin className="brand-mark" />
+          Robin Dhiman
         </Link>
-        <nav className="rd-nav-right" aria-label="Primary">
-          <Link className="rd-navlink" href="/blog">Writing</Link>
-          <Link className="rd-navlink" href="/work">Work</Link>
-          <Link className="rd-navlink" href="/services">Services</Link>
-          <Link className="rd-navlink" href="/about">About</Link>
+        <nav aria-label="Primary">
+          {links.map(([href, label]) => (
+            <Link key={href} href={href} aria-current={path === href ? "page" : path.startsWith(href + "/") ? "true" : undefined}>{label}</Link>
+          ))}
+        </nav>
+        <div className="tools">
           <SearchTrigger />
           <ThemeToggle />
-        </nav>
+        </div>
       </div>
     </header>
   );
