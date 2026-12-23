@@ -70,4 +70,4 @@ app/globals.css     # Design tokens, scene styles and the article reading styles
 
 ## License
 
-Content under `content/` © Robin Dhiman. Code under MIT.
+Code is under the [MIT License](LICENSE). Articles under `content/` and photos of Robin in `public/` are © Robin Dhiman, all rights reserved.
