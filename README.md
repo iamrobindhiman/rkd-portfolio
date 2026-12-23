@@ -6,7 +6,7 @@ Personal portfolio + blog for Robin Dhiman (senior web engineer, e-commerce focu
 
 **Stack:** Next.js 16 · TypeScript · Tailwind CSS v4 · MDX · Shiki · next-themes
 
-**Design system:** Playful Geometric — warm cream base, violet/pink/amber/mint accents, hard "pop" shadows, sticker cards.
+**Design:** an underwater world in folded paper. Scrolling is a dive, from the sky through the water to the dark sea floor. A photo folds into a paper robin wearing a snorkel mask, every article is a fish you can catch, and dark mode is a night dive. The scenes are drawn in SVG and animated in the browser, with light and dark themes, touch versions of the interactions, and still versions for reduced motion.
 
 ## Local development
 
@@ -36,31 +36,37 @@ Your markdown here. Code fences with language get full syntax highlighting via S
 
 3. Save. The post appears on `/blog` automatically and at `/blog/your-post-slug`.
 
-## Deploying to Vercel
+### Article art
 
-1. Push this repo to GitHub: `gh repo create iamrobindhiman/portfolio --public --source=. --push`
-2. Go to [vercel.com/new](https://vercel.com/new), import the repo, deploy — no config needed.
-3. Add your custom domain in Vercel → Settings → Domains.
+Every article gets its own folded-paper object in the header and share image. Add one at `content/art/your-post-slug.json`; without it, the post uses `content/art/_universal.json`. See [`content/art/README.md`](content/art/README.md) for the drawing guide.
 
-Set `metadataBase` in `app/layout.tsx` to your final production URL.
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run build        # also validates the blog posts
+npm run seo:check http://localhost:3000
+```
+
+## Deploying
+
+`main` is production: a push deploys to [devrob.in](https://devrob.in) on Vercel.
 
 ## Project layout
 
 ```
-app/                    # App Router pages (home, blog index, [slug], sitemap, robots)
+app/                # App Router pages: home, blog, work, services, about, llms.txt, sitemap
 components/
-  layout/               # Nav, Footer
-  ui/                   # PopButton, StickerCard
-  ThemeProvider.tsx     # next-themes wrapper
-  ThemeToggle.tsx       # Sun/Moon toggle
-content/blog/           # MDX blog posts
-lib/posts.ts            # MDX frontmatter reader
-app/globals.css         # Design tokens + .prose reading-mode styles
+  sea/              # The scenes: folding robin, sea floor, paper objects, dive log
+  writing/          # The shoal of article fish
+  layout/           # Nav and footer
+content/
+  blog/             # MDX articles
+  art/              # One paper object per article, plus a drawing guide
+lib/                # Posts, work, services, timeline and SEO data
+app/globals.css     # Design tokens, scene styles and the article reading styles
 ```
-
-## Placeholders to replace
-
-- The bottom two work cards on the home page (headless rebuild, WooCommerce optimisation) are placeholder copy — replace with real case studies when ready.
 
 ## License
 

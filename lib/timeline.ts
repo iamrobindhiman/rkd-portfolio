@@ -18,7 +18,7 @@ export const timeline: TimelineItem[] = [
   {
     period: "2019 to 2020",
     role: "Magento Full-Stack Developer",
-    place: "Limegrove, Tallinn",
+    place: "Limegrow, Tallinn",
     detail:
       "Secondment delivering Adobe Commerce / Magento 2 for EU footwear, streetwear and consumer-electronics brands: custom modules, REST/GraphQL, Luma + Hyvä storefronts, multi-store and performance work.",
   },
