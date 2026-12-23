@@ -8,7 +8,7 @@ import { workChips, chipsFor, applyChip } from "@/lib/filters";
 
 export function WorkEntry({ w, big = false }: { w: WorkItem; big?: boolean }) {
   return (
-    <li className={`job${big ? " job--big" : ""}`}>
+    <li data-play className={`job${big ? " job--big" : ""}`}>
       <div className="job-art"><PaperObject id={w.id} /></div>
       <div>
         <h3>{w.title}</h3>

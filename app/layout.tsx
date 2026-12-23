@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
+import SeaLife from "@/components/sea/SeaLife";
 import CommandPalette from "@/components/search/CommandPalette";
 import { getSearchIndex } from "@/lib/searchIndex";
 import { services } from "@/lib/services";
@@ -126,6 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main>{children}</main>
           <Footer />
+          <SeaLife />
           <CommandPalette items={getSearchIndex()} />
         </ThemeProvider>
         <Analytics />

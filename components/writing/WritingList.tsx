@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { PostMeta } from "@/lib/posts";
 import FilterChips from "@/components/FilterChips";
 import PageSea from "@/components/sea/PageSea";
@@ -23,6 +24,8 @@ function spot(i: number) {
 
 export default function WritingList({ posts }: { posts: PostMeta[] }) {
   const [chip, setChip] = useState("All");
+  const [caught, setCaught] = useState<{ title: string; x: number; y: number } | null>(null);
+  const router = useRouter();
   const [near, setNear] = useState<string | null>(null);
   const shown = applyChip(writingChips, posts, chip);
   const here = new Set(shown.map((p) => p.slug));
@@ -40,6 +43,8 @@ export default function WritingList({ posts }: { posts: PostMeta[] }) {
       <PageSea
         className="sea--writing"
         art={
+          <div className="shoal-box">
+          {caught && <p className="catch" style={{ left: `${Math.max(20, Math.min(80, (caught.x + 26) / 6.4))}%`, top: `${caught.y / 2.7}%` }}>{caught.title}</p>}
           <svg className="shoal" viewBox="0 0 640 270" aria-hidden="true">
             {posts.map((p, i) => {
               const { x, y, s } = spot(i);
@@ -48,16 +53,20 @@ export default function WritingList({ posts }: { posts: PostMeta[] }) {
                   key={p.slug}
                   className={`swimmer tone-${tone(p)}${here.has(p.slug) ? "" : " is-gone"}${near === p.slug ? " is-near" : ""}`}
                   style={{ "--i": i } as CSSProperties}
+                  onPointerEnter={(e) => e.pointerType !== "touch" && setCaught({ title: p.title, x, y })}
+                  onPointerLeave={() => setCaught(null)}
+                  onClick={() => router.push(`/blog/${p.slug}`)}
                 >
-                  <g transform={`translate(${x} ${y}) scale(${s.toFixed(2)})`}><Fish /></g>
+                  <g className="shy" data-stay="1"><g transform={`translate(${x} ${y}) scale(${s.toFixed(2)})`}><rect x="-6" y="-19" width="66" height="38" fill="transparent" /><Fish /></g></g>
                 </g>
               );
             })}
           </svg>
+          </div>
         }
       >
         <h1>Writing</h1>
-        <p>Every fish here is an article. {posts.length} so far, on Magento, performance, security and AI.</p>
+        <p>Every fish here is an article, so go on, catch one. {posts.length} so far, on Magento, performance, security and AI.</p>
       </PageSea>
 
       <section className="sand">

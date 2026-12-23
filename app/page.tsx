@@ -22,7 +22,7 @@ export default function Home() {
           <h2>Things I&rsquo;ve built</h2>
           <ul className="picks">
             {picks.map((w) => (
-              <li key={w.id}>
+              <li key={w.id} data-play>
                 <PaperObject id={w.id} />
                 <h3>{w.title}</h3>
                 <p>{w.blurb}</p>

@@ -10,7 +10,7 @@ export function Poly({ pts, fill }: { pts: Pt[]; fill: string }) {
 /** Concertina-folded seaweed growing up from (x, y). */
 export function Weed({ x, y, n, w = 24, h = 22 }: { x: number; y: number; n: number; w?: number; h?: number }) {
   return (
-    <>
+    <g className="sway">
       {Array.from({ length: n }, (_, i) => {
         const o = i % 2 ? 9 : -9;
         const a = w * (1 - (i / n) * 0.55);
@@ -23,7 +23,7 @@ export function Weed({ x, y, n, w = 24, h = 22 }: { x: number; y: number; n: num
           />
         );
       })}
-    </>
+    </g>
   );
 }
 

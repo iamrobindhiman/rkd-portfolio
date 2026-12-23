@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import DiveLog from "@/components/sea/DiveLog";
+import { Robin } from "@/components/sea/Robin";
 import PageSea from "@/components/sea/PageSea";
 import { Edge } from "@/components/sea/paper";
 
@@ -17,6 +18,9 @@ export default function About() {
       <PageSea
         className="sea--about"
         art={
+          <div className="frame-wrap" data-play>
+          <Robin gear className="peeker" />
+          <div data-tilt>
           <Image
             className="portrait"
             src="/robin-about.jpg"
@@ -26,6 +30,8 @@ export default function About() {
             priority
             sizes="(max-width: 700px) 70vw, 380px"
           />
+          </div>
+          </div>
         }
       >
         <h1>I&rsquo;m Robin Dhiman.</h1>

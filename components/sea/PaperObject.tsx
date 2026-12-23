@@ -23,6 +23,7 @@ const OBJECTS: Record<string, Shape[]> = {
     ["r1", [10, 40], [30, 34], [42, 48], [40, 68], [10, 68]], ["r3", [30, 34], [40, 30], [62, 50], [42, 48]],
     ["r2", [42, 48], [62, 50], [92, 62], [92, 68], [40, 68]], ["b1", [26, 64], [50, 54], [58, 56], [36, 66]],
     ["w1", [8, 68], [94, 68], [88, 79], [14, 79]], ["w2", [8, 68], [30, 68], [26, 79], [14, 79]],
+    ["w1", [-20, 42], [2, 42], [2, 46], [-20, 46]], ["w1", [-30, 55], [0, 55], [0, 59], [-30, 59]], ["w1", [-16, 68], [2, 68], [2, 72], [-16, 72]],
   ],
   // A page that reads itself: llms.txt
   "W-001": [
@@ -53,6 +54,7 @@ const OBJECTS: Record<string, Shape[]> = {
     ["w1", [50, 34], [14, 20], [14, 72], [50, 86]], ["w2", [50, 34], [86, 20], [86, 72], [50, 86]],
     ["a1", [66, 28], [76, 24], [76, 52], [71, 48], [66, 56]],
     ["k1", [22, 36], [42, 44], [42, 48], [22, 40]], ["k1", [22, 48], [42, 56], [42, 60], [22, 52]],
+    ["w1", [50, 34], [86, 20], [86, 72], [50, 86]],
   ],
   // Broken heart: Breakup-Artist
   "W-008": [
@@ -84,8 +86,8 @@ const OBJECTS: Record<string, Shape[]> = {
     ["k1", [6, 52], [24, 48], [50, 48], [50, 70], [6, 70]], ["k2", [50, 48], [80, 48], [94, 56], [94, 70], [50, 70]],
     ["k2", [24, 48], [36, 28], [50, 28], [50, 48]], ["k1", [50, 28], [66, 28], [80, 48], [50, 48]],
     ["w1", [31, 46], [39, 33], [47, 33], [47, 46]], ["w2", [53, 33], [64, 33], [72, 46], [53, 46]],
-    ["ink0", [18, 66], [25, 60], [33, 60], [40, 66], [40, 74], [33, 80], [25, 80], [18, 74]], ["ink0", [62, 66], [69, 60], [77, 60], [84, 66], [84, 74], [77, 80], [69, 80], [62, 74]],
-    ["w2", [25, 68], [29, 65], [33, 68], [33, 72], [29, 75], [25, 72]], ["w2", [69, 68], [73, 65], [77, 68], [77, 72], [73, 75], [69, 72]],
+    ["ink0", [18, 66], [25, 60], [33, 60], [40, 66], [40, 74], [33, 80], [25, 80], [18, 74]], ["w2", [25, 68], [29, 65], [33, 68], [33, 72], [29, 75], [25, 72]],
+    ["ink0", [62, 66], [69, 60], [77, 60], [84, 66], [84, 74], [77, 80], [69, 80], [62, 74]], ["w2", [69, 68], [73, 65], [77, 68], [77, 72], [73, 75], [69, 72]],
     ["b1", [90, 56], [94, 58], [94, 62], [90, 62]],
   ],
   // Air tank: Magento and Hyva
@@ -93,6 +95,7 @@ const OBJECTS: Record<string, Shape[]> = {
     ["ink0", [44, 6], [56, 6], [56, 20], [44, 20]], ["ink0", [56, 8], [70, 8], [70, 14], [56, 14]],
     ["c1", [50, 16], [34, 26], [34, 86], [50, 94]], ["c6", [50, 16], [66, 26], [66, 86], [50, 94]],
     ["w1", [34, 44], [50, 48], [50, 60], [34, 56]], ["w2", [66, 44], [50, 48], [50, 60], [66, 56]],
+    ["w1", [72, 4], [78, -2], [84, 4], [78, 10]], ["w1", [84, -8], [88, -12], [92, -8], [88, -4]],
   ],
   // Pressure gauge: performance
   performance: [
@@ -119,12 +122,44 @@ const OBJECTS: Record<string, Shape[]> = {
   ],
 };
 
-export default function PaperObject({ id, className }: { id: string; className?: string }) {
+// The parts that move when you point at an object: [part name, first shape, last shape].
+const PARTS: Record<string, [string, number, number][]> = {
+  "W-010": [["flame", 0, 1]],
+  "W-004": [["dash", 6, 8]],
+  "W-001": [["line", 2, 2], ["line line-2", 3, 3], ["line line-3", 4, 4], ["read", 5, 6]],
+  "W-013": [["half-l", 0, 1], ["half-r", 2, 3]],
+  "W-003": [["cup-l", 2, 3], ["cup-r", 4, 5]],
+  "W-011": [["glass", 0, 3]],
+  "W-012": [["leaf", 6, 6]],
+  "W-008": [["heart-l", 0, 1], ["heart-r", 2, 3]],
+  "W-005": [["win", 2, 2], ["win win-2", 3, 3], ["win win-3", 4, 4]],
+  "W-006": [["glint-l", 3, 4], ["glint-r", 5, 6]],
+  "W-007": [["beak", 6, 6]],
+  "W-009": [["wheel wheel-1", 6, 7], ["wheel wheel-2", 8, 9]],
+  "magento-hyva": [["valve", 0, 1], ["air", 6, 6], ["air air-2", 7, 7]],
+  performance: [["needle", 7, 7]],
+  "ai-discoverability": [["ray", 0, 0]],
+  contract: [["fin-l", 0, 2], ["fin-r", 3, 5]],
+  "php-ecommerce": [["north", 3, 4]],
+};
+
+type Props = { id: string; className?: string; x?: number; y?: number; width?: number };
+
+export default function PaperObject({ id, className = "", ...place }: Props) {
   const shapes = OBJECTS[id];
   if (!shapes) return null;
+  const parts = PARTS[id] ?? [];
+  const draw = (from: number, to: number) => shapes.slice(from, to).map(([fill, ...pts], i) => <Poly key={from + i} fill={fill} pts={pts} />);
+  const out: React.ReactNode[] = [];
+  let at = 0;
+  for (const [name, a, b] of parts) {
+    out.push(...draw(at, a), <g key={`g${a}`} className={name}>{draw(a, b + 1)}</g>);
+    at = b + 1;
+  }
+  out.push(...draw(at, shapes.length));
   return (
-    <svg className={className} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-      {shapes.map(([fill, ...pts], i) => <Poly key={i} fill={fill} pts={pts} />)}
+    <svg className={`obj obj-${id} ${className}`} viewBox="0 0 100 100" height={place.width} aria-hidden="true" focusable="false" {...place}>
+      <g className="whole">{out}</g>
     </svg>
   );
 }

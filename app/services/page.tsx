@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import PageSea from "@/components/sea/PageSea";
 import PaperObject from "@/components/sea/PaperObject";
-import { Robin } from "@/components/sea/Robin";
+import Descent from "@/components/sea/Descent";
 import { Edge } from "@/components/sea/paper";
 import {
   services,
@@ -40,7 +40,7 @@ export default function Services() {
           <h2>What I can help with</h2>
           <ul className="gearlist">
             {services.map((s) => (
-              <li key={s.id}>
+              <li key={s.id} data-play>
                 <PaperObject id={s.id} />
                 <div>
                   <h3>{s.name}</h3>
@@ -108,16 +108,5 @@ export default function Services() {
         }}
       />
     </>
-  );
-}
-
-/** The robin heading down the marker line. */
-function Descent() {
-  return (
-    <div className="descent" aria-hidden="true">
-      <span className="line" />
-      {["Shopify", "WooCommerce", "Laravel", "Magento 2"].map((n) => <span key={n} className="mark">{n}</span>)}
-      <Robin gear />
-    </div>
   );
 }
