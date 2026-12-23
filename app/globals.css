@@ -52,14 +52,19 @@ button { cursor: pointer; }
 .more:hover { text-decoration-thickness: 3px; }
 
 /* SKY */
-.top { background: var(--sky); }
+.top { position: relative; background: var(--sky); }
 .bar { display: flex; align-items: center; gap: 28px; height: 84px; padding-bottom: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 22px/1 var(--head); margin-right: auto; }
 .brand-mark { width: 40px; }
 .bar nav { display: flex; gap: 26px; }
 .bar nav a { padding: 8px 0; }
-.bar nav a:hover, .bar nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.bar nav a[aria-current] { text-decoration-color: var(--c1); text-decoration-thickness: 3px; }
+.bar nav a span { display: inline-block; transition: transform .3s var(--ease); }
+.bar nav a[aria-current] { -webkit-text-stroke: .5px currentColor; }
+/* The paper boat under the menu. The sea is painted over it, so its hull sits in the water. */
+.ferry { position: absolute; left: -22px; bottom: 5px; width: 44px; pointer-events: none; transition: transform .6s cubic-bezier(.35, 0, .2, 1); }
+.ferry > span { display: block; transform-origin: 50% 90%; }
+.ferry svg { display: block; width: 100%; transform: translateY(36px); transition: transform .45s var(--ease); }
+.ferry.is-up svg { transform: none; }
 .tools { display: flex; align-items: center; gap: 8px; }
 .search-btn { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 99px; }
 .search-btn:hover { background: var(--sea1); }
@@ -317,6 +322,10 @@ button { cursor: pointer; }
 .sway { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
 [data-tilt] { transition: transform .35s var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
+  .ferry svg { animation: swell 3.6s ease-in-out infinite; }
+  .ferry .to-left, .ferry .to-right { animation: heel .95s ease-in-out; --heel: 11deg; } .ferry .to-left { --heel: -11deg; }
+  .bar nav a:focus-visible span { transform: translateY(-4px) rotate(-2deg); }
+  @media (hover: hover) { .bar nav a:hover span { transform: translateY(-4px) rotate(-2deg); } }
   .snow { animation: snow var(--t) linear var(--w) infinite; }
   .peep { transform-box: fill-box; transform-origin: center; animation: blink 6s linear infinite; }
   .at-crab .peep { animation-duration: 4.7s; } .at-puff .peep { animation-duration: 7.3s; }
@@ -358,6 +367,8 @@ button { cursor: pointer; }
   .boat { transform-box: fill-box; transform-origin: 50% 80%; } .boat.is-play { animation: wake 2.2s ease-in-out; }
   .frame-wrap.is-play .peeker { animation: peek 2.6s var(--ease); }
 }
+@keyframes swell { 50% { translate: 0 2px; rotate: 2.5deg; } }
+@keyframes heel { 25%, 55% { transform: rotate(var(--heel)); } 80% { transform: rotate(calc(var(--heel) * -.5)); } }
 @keyframes tip { 20% { transform: rotate(-14deg); } 45% { transform: rotate(11deg); } 70% { transform: rotate(-6deg); } }
 @keyframes whirl { to { transform: rotate(720deg); } }
 @keyframes flip { 30%, 65% { transform: translateX(var(--go)); } }
@@ -490,7 +501,7 @@ button { cursor: pointer; }
 @media (max-width: 700px) {
   h1 { font-size: 40px; } h2 { font-size: 27px; }
   .wrap { width: calc(100% - 40px); }
-  .bar { flex-wrap: wrap; height: auto; padding: 12px 0 22px; gap: 4px 12px; }
+  .bar { flex-wrap: wrap; height: auto; padding: 12px 0 38px; gap: 4px 12px; }
   .bar nav { order: 3; width: 100%; justify-content: space-between; }
   .sea--home { height: auto; }
   .sea-in { display: flex; flex-direction: column; gap: 0; height: auto; padding-bottom: 92px; }
