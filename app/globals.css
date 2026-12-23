@@ -229,6 +229,8 @@ button { cursor: pointer; }
 /* SERVICES */
 .gearlist { margin-top: 12px; }
 .gearlist li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 36px; align-items: center; padding: 30px 0; border-bottom: 2px solid var(--line); }
+/* Safari sizes an unsized svg in a grid from the whole row, not its column. */
+.gearlist .obj { width: 100%; height: auto; }
 .gearlist li:last-child { border: 0; }
 .gearlist h3 { font-size: 25px; }
 .gearlist p { margin-top: 8px; text-wrap: pretty; }
@@ -510,7 +512,7 @@ button { cursor: pointer; }
   .is-flat .unfold { right: calc(100% - 14px); }
   .fish { display: none; }
   .hello { padding-top: 10px; } .hello h1 { margin-bottom: 8px; } .hello p { font-size: 18px; }
-  .sea > .reef { left: auto; right: 0; width: 800px; height: 150px; }
+  .sea > .reef { left: auto; right: 0; bottom: -14px; width: 800px; height: 150px; }
   .sand { padding-top: 34px; } .sand-in { display: flex; flex-direction: column; } .topics { order: 0; }
   .posts a { display: block; } .when { display: block; margin-top: 3px; } .t { font-size: 20px; }
   .page-in { display: flex; flex-direction: column; gap: 0; min-height: 0; }

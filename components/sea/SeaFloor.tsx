@@ -61,7 +61,10 @@ export default function SeaFloor() {
     const fish = el.querySelector<SVGElement>(".angler")!;
     const pupils = Array.from(el.querySelectorAll<SVGElement>(".pupil"));
     const W = () => floor.clientWidth, H = () => floor.clientHeight;
-    let x = W() * 0.72, y = H() * 0.34, tx = x, ty = y, face = 1, frame = 0, led = false, last = 0;
+    const links = floor.querySelector<HTMLElement>(".floor-links");
+    // On phones the text fills the width, so left alone it stays in the empty water below it.
+    const depth = (s: number) => W() <= 700 && links ? links.offsetTop - 132 + 18 * s : H() * (0.52 + 0.27 * s);
+    let x = W() * 0.72, y = W() <= 700 ? depth(0) : H() * 0.34, tx = x, ty = y, face = 1, frame = 0, led = false, last = 0;
 
     const draw = () => {
       el.style.setProperty("--x", `${x.toFixed(1)}px`);
@@ -82,7 +85,7 @@ export default function SeaFloor() {
       // Left alone it patrols the right-hand side, passing everything that hides there.
       if (!led) {
         tx = W() * (0.62 + 0.3 * Math.sin(now / 5200));
-        ty = H() * (0.52 + 0.27 * Math.sin(now / 3700));
+        ty = depth(Math.sin(now / 3700));
       }
       const dx = tx - x, dy = ty - y;
       x += dx * (led ? 0.07 : 0.02);

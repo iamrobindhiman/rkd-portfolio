@@ -60,7 +60,8 @@ function Shoal({ posts, here }: { posts: PostMeta[]; here: Set<string> }) {
       if (i < 0) return;
       fish[i].g.classList.add("is-caught");
       tag.textContent = posts[i].title;
-      tag.style.left = `${Math.max(20, Math.min(80, fish[i].x / 6.4))}%`;
+      const room = el.clientWidth, half = tag.offsetWidth / 2;
+      tag.style.left = `${Math.max(half, Math.min(room - half, (fish[i].x / 640) * room))}px`;
       tag.style.top = `${fish[i].y / 2.7}%`;
     };
     const tick = (now: number) => {

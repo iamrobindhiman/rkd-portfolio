@@ -4,6 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SearchItem } from "@/lib/searchIndex";
 
+/** Lower case without accents, so "hyva" finds "Hyvä". */
+const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
 export default function CommandPalette({ items }: { items: SearchItem[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -13,9 +16,9 @@ export default function CommandPalette({ items }: { items: SearchItem[] }) {
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const results = useMemo(() => {
-    const s = q.trim().toLowerCase();
+    const s = plain(q.trim());
     const list = s
-      ? items.filter((i) => i.label.toLowerCase().includes(s) || i.kind.toLowerCase().includes(s))
+      ? items.filter((i) => plain(i.label).includes(s) || plain(i.kind).includes(s))
       : items;
     return list.slice(0, 8);
   }, [q, items]);
