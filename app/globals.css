@@ -353,12 +353,12 @@ button { cursor: pointer; }
   .is-play .north { animation: north 1.9s cubic-bezier(.3, 0, .2, 1); }
   .art-obj { animation: bob 6s ease-in-out infinite; }
   .is-play .art-obj .whole { transform-origin: 50px 90px; animation: rock 1.4s ease-in-out; }
-  .is-play .vanes { transform-origin: 50px 42px; animation: whirl 1.9s cubic-bezier(.3, 0, .2, 1); }
-  .is-play .knob { animation: flip 1.5s ease-in-out; --go: 42px; } .is-play .plug { animation: flip 1.5s ease-in-out; --go: 11px; } .is-play .drawer { animation: flip 1.5s ease-in-out; --go: -9px; }
-  .is-play .shackle, .is-play .ghost, .is-play .gold, .is-play .coin { animation: lift 1.2s ease-in-out; } .is-play .dial { transform-origin: 50px 79px; animation: sweep 1.7s ease-in-out; } .is-play .pour { transform-origin: 64px 54px; animation: flame .2s linear 7 alternate; }
+  .is-play .move-lift { animation: lift 1.2s ease-in-out; } .is-play .move-slide { animation: flip 1.5s ease-in-out; } .is-play .move-spin { animation: whirl 1.9s cubic-bezier(.3, 0, .2, 1); }
+  .is-play .move-swing { animation: tip 1.5s ease-in-out; } .is-play .move-stretch { animation: flame .2s linear 7 alternate; }
   .boat { transform-box: fill-box; transform-origin: 50% 80%; } .boat.is-play { animation: wake 2.2s ease-in-out; }
   .frame-wrap.is-play .peeker { animation: peek 2.6s var(--ease); }
 }
+@keyframes tip { 20% { transform: rotate(-14deg); } 45% { transform: rotate(11deg); } 70% { transform: rotate(-6deg); } }
 @keyframes whirl { to { transform: rotate(720deg); } }
 @keyframes flip { 30%, 65% { transform: translateX(var(--go)); } }
 @keyframes lift { 40%, 60% { transform: translateY(-7px); } }

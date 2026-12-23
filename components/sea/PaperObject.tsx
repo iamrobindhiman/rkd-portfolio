@@ -1,6 +1,5 @@
+import type { Shape } from "@/lib/articleArt";
 import { Poly } from "./paper";
-
-export type Shape = [fill: string, ...pts: [number, number][]];
 
 // One folded-paper object per project (by work id) and per service (by service id), on a 100 x 100 grid.
 const OBJECTS: Record<string, Shape[]> = {

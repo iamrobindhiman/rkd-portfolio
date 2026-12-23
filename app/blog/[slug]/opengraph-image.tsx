@@ -1,5 +1,5 @@
 import { ogCard } from "@/lib/og";
-import { articleArt } from "@/components/sea/articleObjects";
+import { articleArt } from "@/lib/articleArt";
 import { getPostMeta } from "@/lib/posts";
 import { longDate } from "@/lib/date";
 
@@ -14,7 +14,7 @@ export default async function Image({ params }: Params) {
   const meta = getPostMeta(slug);
   return ogCard({
     title: meta?.title ?? "Writing by Robin Dhiman",
-    shapes: articleArt(slug, meta?.tags ?? []).shapes,
+    shapes: articleArt(slug).shapes,
     sub: meta ? `Robin Dhiman, ${longDate(meta.date)}` : "Robin Dhiman",
   });
 }

@@ -1,11 +1,9 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { Shape } from "@/components/sea/PaperObject";
+import type { Shape } from "./articleArt";
+import { PAPER } from "./art.mjs";
 import { GEAR_LENS, GEAR_STRAP, GEAR_TIP, GEAR_TUBE } from "@/components/sea/gear";
-
-// The day palette from globals.css: the image renderer has no CSS variables.
-const PAPER: Record<string, string> = { sea1: "#96e3da", c0: "#a93210", c1: "#ff6a2b", c2: "#ffb067", c3: "#ee7a35", c4: "#ff8138", c5: "#f05a1f", c6: "#c23f14", a1: "#ff8fa0", a2: "#e96a80", b1: "#ffd25e", b2: "#f0b32f", k1: "#1f8f83", k2: "#157167", r1: "#4a8f9c", r2: "#35747f", r3: "#6cabb4", f1: "#fff3cf", w1: "#fffaf0", w2: "#eadfc6", ink0: "#0b2430" };
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -50,7 +48,7 @@ export async function ogCard({ title, sub, shapes }: { title: string; sub: strin
         </svg>
         <div style={{ position: "absolute", right: 48, top: 110, display: "flex" }}>{shapes ? (
             <svg width="370" height="370" viewBox="-6 -6 112 112">
-              {shapes.map(([fill, ...pts], i) => <polygon key={i} points={pts.map((p) => p.join(",")).join(" ")} fill={PAPER[fill]} />)}
+              {shapes.map(([fill, ...pts], i) => <polygon key={i} points={pts.map((p) => p.join(",")).join(" ")} fill={PAPER[fill as keyof typeof PAPER]} />)}
             </svg>
           ) : <OgRobin width={390} />}</div>
         <div style={{ position: "absolute", left: 64, top: 64, width: 670, display: "flex", flexDirection: "column" }}>

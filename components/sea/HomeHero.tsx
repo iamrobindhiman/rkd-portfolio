@@ -28,26 +28,44 @@ export default function HomeHero() {
     const root = sea.current;
     if (!root) return;
     const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
-    const fold = q<HTMLElement>(".robin"), lean = q<HTMLElement>(".lean"), beam = q<HTMLElement>(".beam");
-    const glint = q<SVGElement>(".glint"), water = q<SVGSVGElement>(".water"), h1 = q("h1");
+    const lean = q<HTMLElement>(".lean"), beam = q<HTMLElement>(".beam");
+    const eye = q<SVGElement>(".face circle"), glint = q<SVGElement>(".glint"), water = q<SVGSVGElement>(".water"), h1 = q("h1");
     const fish = Array.from(root.querySelectorAll<SVGGElement>(".fish"));
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // The torch shines out of the mask, so it follows the eye as the robin floats and turns.
+    const shine = () => {
+      const e = eye.getBoundingClientRect(), s = root.getBoundingClientRect();
+      const x = e.left + e.width / 2, y = e.top + e.height / 2;
+      beam.style.left = `${x - s.left}px`;
+      beam.style.top = `${y - s.top}px`;
+      return [x, y];
+    };
     const aim = (x: number, y: number) => {
-      const f = fold.getBoundingClientRect(), s = root.getBoundingClientRect();
-      const ex = f.left + f.width * 0.15, ey = f.top + f.height * 0.44;
+      const [ex, ey] = shine();
       const dx = Math.min(x - ex, -30), dy = y - ey;
       const a = (Math.atan2(-dy, -dx) * 180) / Math.PI;
       if (!calm) lean.style.transform = `rotate(${clamp(a, 32) * 0.22}deg)`;
       glint.setAttribute("transform", `translate(${Math.max(-0.6, Math.min(1.8, (x - ex) / 300))} ${Math.max(-0.5, Math.min(1.9, dy / 160 + 0.4))})`);
-      beam.style.left = `${ex - s.left}px`;
-      beam.style.top = `${ey - s.top}px`;
       beam.style.transform = `rotate(${180 + clamp(a, 58)}deg)`;
     };
     const rest = () => {
       const h = h1.getBoundingClientRect();
-      aim(h.left + 200, h.bottom + 40);
+      const [ex, ey] = shine();
+      // On phones the robin floats above the words: a level beam leaves the mask, a steep one the chin.
+      if (window.innerWidth <= 700) aim(ex - 200, ey + 45);
+      else aim(h.left + 200, h.bottom + 40);
     };
+    let float = 0;
+    const follow = () => {
+      if (document.documentElement.dataset.theme === "dark") shine();
+      float = requestAnimationFrame(follow);
+    };
+    const seen = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(float);
+      if (entry.isIntersecting && !calm) follow();
+    });
+    seen.observe(root);
     let frame = 0;
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch" || window.scrollY > root.offsetTop + root.offsetHeight) return;
@@ -69,6 +87,8 @@ export default function HomeHero() {
     if (!calm) window.addEventListener("pointermove", move);
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(float);
+      seen.disconnect();
       window.removeEventListener("resize", rest);
       window.removeEventListener("pointermove", move);
     };

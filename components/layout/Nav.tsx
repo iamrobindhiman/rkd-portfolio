@@ -13,9 +13,9 @@ export default function Nav() {
   return (
     <header className="top">
       <div className="wrap bar">
-        <Link href="/" className="brand" aria-label=".rkd, Robin Dhiman, home">
+        <Link href="/" className="brand" aria-label="rkd, Robin Dhiman, home">
           <Robin className="brand-mark" />
-          .rkd
+          rkd
         </Link>
         <nav aria-label="Primary">
           {links.map(([href, label]) => (

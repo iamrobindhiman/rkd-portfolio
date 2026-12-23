@@ -103,7 +103,7 @@ export default async function PostPage({ params }: { params: Params }) {
             <h1>{meta.title}</h1>
             <p>By <Link href="/about">Robin Dhiman</Link>, {longDate(meta.date)}, {meta.readTime} read</p>
           </div>
-          <ArticleObject slug={slug} tags={meta.tags} />
+          <ArticleObject slug={slug} />
         </div>
         <Edge from="sea1" lip="sand2" to="paper" />
       </header>
