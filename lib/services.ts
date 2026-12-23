@@ -1,3 +1,5 @@
+import { YEARS } from "./site";
+
 export type Service = {
   id: string;
   name: string;        // buyer-facing visible name
@@ -45,7 +47,7 @@ export const services: Service[] = [
 
 export const SERVICES_TAGLINE = "Senior e-commerce engineer. Magento is my deep end.";
 export const SERVICES_INTRO =
-  "Fifteen years shipping production stores for real customers — Magento 2 and Hyvä first, but just as at home in Shopify, WooCommerce, Laravel, and plain PHP.";
+  `${YEARS} years building online stores for real customers. Magento 2 and Hyvä first, but just as at home in Shopify, WooCommerce, Laravel, and plain PHP.`;
 export const SERVICES_HOW =
   "Remote-first from India (IST), comfortable across EU and US hours. A small number of engagements at a time, so each gets real attention. Most emails get a reply within a business day.";
 export const SERVICES_EMAIL_HREF =

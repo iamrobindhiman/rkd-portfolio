@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { work } from "@/lib/work";
 import PaperObject from "@/components/sea/PaperObject";
 import PageSea from "@/components/sea/PageSea";
 import { Edge, Fan, Poly, Weed } from "@/components/sea/paper";
 import WorkGrid from "@/components/work/WorkGrid";
 
-export const metadata: Metadata = {
-  title: "Work — Robin Dhiman",
-  description:
-    "Selected e-commerce engineering work by Robin Dhiman — Magento 2 storefronts at scale, Shopify builds, and open-source tooling.",
-  alternates: { canonical: "https://devrob.in/work" },
-};
+export const metadata: Metadata = pageMeta(
+  "/work",
+  "Magento 2, Shopify and open-source projects | Robin Dhiman",
+  "Online stores and tools built by Robin Dhiman: multi-country Magento 2 storefronts, Shopify builds, and open-source Magento modules for payments and AI search.",
+);
 
 export default function Work() {
   const items = [...work].sort((a, b) => Number(b.featured) - Number(a.featured));

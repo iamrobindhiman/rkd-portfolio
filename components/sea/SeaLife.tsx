@@ -86,7 +86,7 @@ export default function SeaLife() {
 
     const onClick = (e: MouseEvent) => {
       const t = e.target as Element;
-      if (!t.closest(".sea, .floor") || t.closest("a, button, .lean, .swimmer")) return;
+      if (!t.closest(".sea, .floor") || t.closest("a, button, .lean, .shoal")) return;
       for (let i = 0; i < 7; i++) {
         const b = document.createElement("span");
         b.className = "pop";

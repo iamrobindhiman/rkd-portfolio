@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import { YEARS } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
 import DiveLog from "@/components/sea/DiveLog";
 import { Robin } from "@/components/sea/Robin";
 import PageSea from "@/components/sea/PageSea";
 import { Edge } from "@/components/sea/paper";
 
-export const metadata: Metadata = {
-  title: "About — Robin Dhiman",
-  description:
-    "Robin Dhiman — Adobe Commerce certified e-commerce architect with 14+ years shipping production Magento storefronts, now building tooling that makes catalogs legible to AI.",
-  alternates: { canonical: "https://devrob.in/about" },
-};
+export const metadata: Metadata = pageMeta(
+  "/about",
+  "About Robin Dhiman, Magento 2 and Hyvä developer",
+  `Adobe Commerce certified e-commerce architect with ${YEARS} years building online stores, now Tech Lead at FAB Web Studio and author of open-source Magento modules.`,
+);
 
 export default function About() {
   return (
@@ -41,7 +43,7 @@ export default function About() {
       <section className="sand">
         <div className="wrap narrow bio">
           <p>
-            I&rsquo;m an e-commerce architect with <strong>14+ years</strong> building storefronts that hold up under real
+            I&rsquo;m an e-commerce architect with <strong>{YEARS} years</strong> building storefronts that hold up under real
             traffic. Adobe Commerce certified, Tech Lead at FAB Web Studio. I own technical delivery and lead a small team
             across front- and back-end.
           </p>
@@ -65,6 +67,15 @@ export default function About() {
         </div>
       </section>
       <Edge from="deep" lip="deep2" to="abyss" />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "@id": "https://devrob.in/about#webpage",
+          url: "https://devrob.in/about",
+          mainEntity: { "@id": "https://devrob.in/#person" },
+        }}
+      />
     </>
   );
 }

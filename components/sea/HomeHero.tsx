@@ -97,7 +97,7 @@ export default function HomeHero() {
         <div className="hello">
           <h1>Hi, I&rsquo;m Robin.</h1>
           <p>
-            I build online stores in Magento and Shopify, and lead a small team of developers at FAB Web Studio. I
+            I build online stores in Magento 2, Hyvä and Shopify, and lead a small team of developers at FAB Web Studio. I
             write here about what breaks in them, and how to fix it.
           </p>
           <p>Off the clock, you&rsquo;ll find me underwater somewhere warm.</p>

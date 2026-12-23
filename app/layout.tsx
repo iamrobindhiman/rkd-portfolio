@@ -10,6 +10,7 @@ import SeaLife from "@/components/sea/SeaLife";
 import CommandPalette from "@/components/search/CommandPalette";
 import { getSearchIndex } from "@/lib/searchIndex";
 import { services } from "@/lib/services";
+import { YEARS } from "@/lib/site";
 import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Gabarito } from "next/font/google";
 import "./globals.css";
 
@@ -17,18 +18,22 @@ const head = Gabarito({ subsets: ["latin", "latin-ext"], variable: "--font-head"
 const text = Atkinson_Hyperlegible_Next({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], variable: "--font-text" });
 const mono = Atkinson_Hyperlegible_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
 
+const HOME_TITLE = "Robin Dhiman: Magento 2, Hyvä and e-commerce developer";
+const HOME_DESCRIPTION = `Senior Magento 2 and Hyvä developer with ${YEARS} years building online stores, also in Shopify, WooCommerce and Laravel. Technical articles, projects and services.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://devrob.in"),
   title: {
-    default: "Robin Dhiman — Senior web engineer",
+    default: HOME_TITLE,
     template: "%s · Robin Dhiman",
   },
   description:
-    "Robin Dhiman. Senior web engineer. Fifteen years. Magento 2, Shopify, WordPress, Next.js. Currently shipping magento2-module-llms-txt.",
+    HOME_DESCRIPTION,
   keywords: [
     "Robin Dhiman",
     "Magento 2 developer",
-    "senior web engineer",
+    "Adobe Commerce developer",
+    "e-commerce developer",
     "llms.txt Magento",
     "Hyvä developer",
     "PHP engineer",
@@ -44,16 +49,16 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://devrob.in",
     siteName: "Robin Dhiman",
-    title: "Robin Dhiman — Senior web engineer · Magento 2 · Next.js",
+    title: HOME_TITLE,
     description:
-      "Senior web engineer with fifteen years in Magento 2, Shopify, WordPress, and Next.js. Currently shipping magento2-module-llms-txt for AI discoverability.",
+      HOME_DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Robin Dhiman — Senior web engineer · Magento 2 · Next.js",
+    title: HOME_TITLE,
     description:
-      "Senior web engineer with fifteen years in Magento 2, Shopify, WordPress, and Next.js. Currently shipping magento2-module-llms-txt for AI discoverability.",
+      HOME_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -89,8 +94,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 ],
                 email: "mailto:hello@devrob.in",
                 description:
-                  "Senior e-commerce engineer with fifteen years building production stores. Magento 2 / Hyvä specialist, working across Shopify, WooCommerce, Laravel, BigCommerce, and custom PHP.",
-                jobTitle: "Senior web engineer",
+                  `Senior Magento 2 and Hyvä developer with ${YEARS} years building online stores, working across Shopify, WooCommerce, Laravel, BigCommerce, and custom PHP.`,
+                jobTitle: "Senior Magento and e-commerce developer",
                 knowsAbout: [
                   "Magento 2", "Hyvä", "PHP", "Shopify", "WooCommerce",
                   "WordPress", "Laravel", "BigCommerce", "Next.js",

@@ -1,28 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getAllPosts } from "@/lib/posts";
 import { Edge } from "@/components/sea/paper";
 import WritingList from "@/components/writing/WritingList";
 
-export const metadata: Metadata = {
-  title: "Writing",
-  description:
-    "Technical notes on e-commerce engineering — Magento 2, Hyvä, Next.js — by Robin Dhiman. Lessons from fifteen years of shipping production systems.",
-  alternates: { canonical: "https://devrob.in/blog" },
-  openGraph: {
-    type: "website",
-    url: "https://devrob.in/blog",
-    siteName: "Robin Dhiman",
-    title: "Writing — Robin Dhiman",
-    description:
-      "Technical notes on e-commerce engineering — Magento 2, Hyvä, Next.js — by Robin Dhiman. Lessons from fifteen years of shipping production systems.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Writing — Robin Dhiman",
-    description:
-      "Technical notes on e-commerce engineering — Magento 2, Hyvä, Next.js — by Robin Dhiman. Lessons from fifteen years of shipping production systems.",
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "/blog",
+  "Magento 2, Hyvä and e-commerce articles | Robin Dhiman",
+  "Practical notes on Magento 2, Hyvä, Shopify and WooCommerce: performance, security, debugging and AI search, from real online stores. By Robin Dhiman.",
+);
 
 export default function BlogIndex() {
   const posts = getAllPosts();

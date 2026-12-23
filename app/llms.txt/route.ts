@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/posts";
+import { servicePages } from "@/lib/servicePages";
 import { SITE_BLURB, SITE_LINKS, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -49,6 +50,8 @@ Robin Dhiman is available for hire. Magento 2 and Hyvä are the specialty; he al
 - PHP & e-commerce across frameworks — Shopify (themes + apps), WooCommerce/WordPress, Laravel, BigCommerce, and custom PHP builds, integrations, and audits.
 
 Remote-first (IST; comfortable with EU and US hours). To discuss an engagement, email ${SITE_LINKS.email} with a short description of the problem — typical reply within one business day. Full details: ${SITE_URL}/services.
+
+${servicePages.map((s) => `- [${s.name}](${SITE_URL}/services/${s.slug}): ${s.description}`).join("\n")}
 
 ## FAQ
 

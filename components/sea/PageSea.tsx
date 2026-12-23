@@ -3,14 +3,14 @@ import { Fan, Fish, Rock, Seabed, Water, Waterline, Weed } from "./paper";
 const FISH = [[752, 338, 0.75], [806, 362, 0.58], [838, 330, 0.52]];
 
 /** The shorter sea at the top of every page except home. */
-export default function PageSea({ children, art, to = "sand", className = "" }: {
-  children: React.ReactNode; art?: React.ReactNode; to?: string; className?: string;
+export default function PageSea({ children, art, to = "sand", className = "", fish = true }: {
+  children: React.ReactNode; art?: React.ReactNode; to?: string; className?: string; fish?: boolean;
 }) {
   return (
     <section className={`sea sea--page ${className}`}>
       <Waterline />
       <Water>
-        {FISH.map(([x, y, s], i) => (
+        {fish && FISH.map(([x, y, s], i) => (
           <g key={i} className="shy fish-extra"><g transform={`translate(${x} ${y}) scale(${s})`}><Fish /></g></g>
         ))}
       </Water>

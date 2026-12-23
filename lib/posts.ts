@@ -52,3 +52,10 @@ export function getPostBody(slug: string): string {
   const { content } = matter(raw);
   return content;
 }
+
+/** Articles sharing the most topics with this one; newer first when tied. "Magento 2" is on most posts, so it counts least. */
+export function getRelatedPosts(slug: string, count = 3): PostMeta[] {
+  const tags = getPostMeta(slug)?.tags ?? [];
+  const score = (p: PostMeta) => p.tags.reduce((n, t) => n + (tags.includes(t) ? (t === "Magento 2" || t === "PHP" ? 1 : 3) : 0), 0);
+  return getAllPosts().filter((p) => p.slug !== slug).sort((a, b) => score(b) - score(a)).slice(0, count);
+}
